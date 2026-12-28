@@ -442,7 +442,7 @@ struct FexOpt {
 const std::vector<OptValue> kOnOff = {{"1", "val.on"}, {"0", "val.off"}};
 enum { kOptTSO, kOptVectorTSO, kOptMemcpyTSO, kOptVolatile, kOptX87, kOptMultiblock, kOptMaxInst,
        kOptSMC, kOptL2, kOptL1, kOptABIFlags, kOptHud, kOptCompilers, kOptGpuMem,
-       kOptLazyReserve, kOptExtReserve, kOptPrograms, kOptVideoPool, kOptVideoSysmem, kOptCallRet, kOptKernelStack, kOptCorner, kOptParallelWake, kOptNullChecks };
+       kOptLazyReserve, kOptExtReserve, kOptPrograms, kOptVideoPool, kOptVideoSysmem, kOptCallRet, kOptKernelStack, kOptCorner, kOptParallelWake, kOptNullChecks, kOptResolution };
 const std::vector<FexOpt> kFexOpts = {
     {"TSOEnabled", kOnOff, {"1", "1", "1", "0"}, false},
     {"VectorTSOEnabled", kOnOff, {"1", "0", "0", "0"}, true},
@@ -478,6 +478,7 @@ const std::vector<FexOpt> kFexOpts = {
      {"br", "br", "br", "br"}, false, false, "overlay."},
     {"parallel_wake", kOnOff, {"0", "0", "1", "1"}, false, true, "sync.", false},
     {"GuestNullChecks", kOnOff, {"1", "1", "1", "0"}, false},
+    {"resolution", {{"720", "720p"}, {"1080", "1080p"}}, {"720", "720", "720", "720"}, false, false, "video."},   // the screen the game sees
 };
 std::string opt_text(const FexOpt& o, const char* part) {
   return tr((std::string("opt.") + o.key + "." + part).c_str());
@@ -496,7 +497,7 @@ const std::vector<FexCat> kFexCats = {
 std::string cat_name(int c) { return tr((std::string("cat.") + kFexCats[size_t(c)].id).c_str()); }
 std::string cat_desc(int c) { return tr((std::string("cat.") + kFexCats[size_t(c)].id + ".desc").c_str()); }
 // Shown after the lender's three rows.
-const std::vector<int> kCompatOpts = {kOptLazyReserve, kOptExtReserve, kOptPrograms, kOptVideoPool, kOptVideoSysmem, kOptCallRet, kOptKernelStack, kOptParallelWake, kOptSMC, kOptNullChecks, kOptGpuMem};
+const std::vector<int> kCompatOpts = {kOptResolution, kOptLazyReserve, kOptExtReserve, kOptPrograms, kOptVideoPool, kOptVideoSysmem, kOptCallRet, kOptKernelStack, kOptParallelWake, kOptSMC, kOptNullChecks, kOptGpuMem};
 // legacy_lender is for old files without a "lender=" line.
 struct FexPreset { const char* key; bool legacy_lender; };
 constexpr FexPreset kPresets[] = {{"safe", false}, {"fast", true}, {"fastest", true}, {"unsafe", true}};
